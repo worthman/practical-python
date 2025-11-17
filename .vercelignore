@@ -1,0 +1,26 @@
+# Vercel忽略文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.env.*
+!.env.production
+*.log
+.git/
+.gitignore
+README.md
+*.md
+!requirements.txt
+!vercel.json
+!api/index.py
+deploy_*.sh
+Dockerfile
+docker-compose.yml
+nginx.conf
+gunicorn.conf.py
+*.docker
+.vercel/

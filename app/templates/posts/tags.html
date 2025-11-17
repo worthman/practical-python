@@ -1,0 +1,35 @@
+<!--
+ * @Author: 'renth3' renth3@asiainfo.com
+ * @Date: 2025-11-14 17:03:06
+ * @LastEditors: 'renth3' renth3@asiainfo.com
+ * @LastEditTime: 2025-11-14 17:03:22
+ * @FilePath: \practical-python\app\templates\posts\tags.html
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="fas fa-tags"></i> 标签云</h1>
+        <p class="text-muted">所有标签的集合</p>
+        
+        {% if tags %}
+            <div class="tag-cloud mt-4">
+                {% for tag in tags %}
+                    <a href="{{ url_for('main.tag', tag_id=tag.id) }}" class="tag-badge">
+                        {{ tag.name }}
+                        <span class="badge bg-secondary ms-1">{{ tag.posts|length }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-tags fa-3x text-muted mb-3"></i>
+                <h3 class="text-muted">暂无标签</h3>
+                <p class="text-muted">还没有创建任何标签。</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

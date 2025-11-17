@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-here}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///app.db}
+    volumes:
+      - ./logs:/app/logs
+      - ./app/static/uploads:/app/app/static/uploads
+    restart: unless-stopped
+    depends_on:
+      - db
+    networks:
+      - blog_network
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-flask_blog}
+      MYSQL_USER: ${MYSQL_USER:-flask_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-flask_password}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - blog_network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.docker.conf:/etc/nginx/nginx.conf:ro
+      - ./app/static:/usr/share/nginx/html/static:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - web
+    restart: unless-stopped
+    networks:
+      - blog_network
+
+volumes:
+  mysql_data:
+
+networks:
+  blog_network:
+    driver: bridge
