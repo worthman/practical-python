@@ -25,7 +25,11 @@
   ],
   "env": {
     "FLASK_ENV": "production",
-    "SECRET_KEY": "flask-blog-secret-key-2024-change-in-production",
-    "DATABASE_URL": "sqlite:///tmp/app.db"
+    "SECRET_KEY": "flask-blog-secret-key-2024-change-in-production"
+  },
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30
+    }
   }
 }
