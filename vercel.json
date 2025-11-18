@@ -25,7 +25,7 @@
   ],
   "env": {
     "FLASK_ENV": "production",
-    "SECRET_KEY": "@secret-key",
+    "SECRET_KEY": "flask-blog-secret-key-2024-change-in-production",
     "DATABASE_URL": "sqlite:///tmp/app.db"
   }
 }
